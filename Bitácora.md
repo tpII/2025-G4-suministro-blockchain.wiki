@@ -107,7 +107,13 @@ con múltiples organizaciones en Hyperledger Fabric_.
 ### 24/09/2025
 * Se comprueba que como Transportista, se tiene el mismo error. 
 
+### 30/09/2025
+* Se comprueba que el dht11 funciona.
+* Se resuelve el problema de autenticación, pero ahora hay un error interno del servidor (código 500): está fallando la integración con la blockchain.
+  * Las API_KEYS están duplicadas en dos archivos .env, tienen que tener los mismos valores.
 
 ***
 ## Octubre
 
+### 03/10/2025
+* Se tuvo una reunión de seguimiento con el ayudante.
