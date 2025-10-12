@@ -117,3 +117,13 @@ con múltiples organizaciones en Hyperledger Fabric_.
 
 ### 03/10/2025
 * Se tuvo una reunión de seguimiento con el ayudante.
+
+### 06/10/2025
+* Se comienza a redactar el Informe de Avance de octubre.
+
+### 10/10/2025
+* Se toman capturas de pantalla del software del sistema e imágenes de los componentes de hardware.
+
+### 12/10/2025
+* Se termina de redactar el Informe de avance.
+* Se realiza el video que muestra el funcionamiento del sistema.
