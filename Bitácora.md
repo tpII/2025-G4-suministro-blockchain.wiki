@@ -127,3 +127,62 @@ con múltiples organizaciones en Hyperledger Fabric_.
 ### 12/10/2025
 * Se termina de redactar el Informe de avance.
 * Se realiza el video que muestra el funcionamiento del sistema.
+  
+### 22/10/2025
+* Al intentar retomar el proyecto, una de las computadoras tuvo que reiniciar la red debido a que los contedores peer se habían eliminado. Aprovechando esta situación, se grabaron las salidas de los errores registrados:
+  * [Incompatibilidad en la configuración de IP al momento de levantar la red](https://drive.google.com/file/d/1101Ig0h28O0gM1nZ_U5MaZRIapviYLTd/view?usp=drive_link)
+    * Se puede ver que se realizó la limpieza de forma correcta con el comando ```bash ./network.sh down```, pero al levantar la red con ```bash ./network.sh up createChannel -c mychannel -ca -s couchdb ``` la terminal muestra:
+      * Los contenedores CA se crean exitosamente.
+      * La red "fabric-test" necesita recrearse porque cambió la opción "com.docker.network.enable_ipv4".
+      * La organización 1 quiso unirse al canal, pero no pudo.
+    * Adicionalmente, ejecutando luego ```docker ps```, se muestra que únicamente se crearon los contenedores CA (ca_orderer, ca_org1 y ca_org2). 
+
+### 23/10/2025
+* Queriendo mostrar los distintos errores que puede haber al levantar la red, se siguió haciendo el alta y baja de la misma. Sin embargo, se volvió a notar que la blockchain eventualmente levanta sin ninguna razón aparente. 
+  
+* Se descubre que al iniciar sesión sin haber registrado algún usuario, Flask devuelve "Método no permitido". Se sospecha de alguna modificación errónea en algún archivo.
+
+### 25/10/2025
+* Se siguió buscando soluciones al problema de comunicación entre la API y la blockchain.
+  * Se desarrollaron sitios web muy simples para probar únicamente esta comunicación, sin éxito.  
+
+### 29/10/2025
+* Analizando nuevamente el código (y de forma más profunda), se descubrió que se había deshabilitado la función de discovery del Gateway de HLF, imposibilitándole a la API descubrir la topología de la red. Al volver a habilitarla, la aplicación anduvo perfectamente.
+  
+### 30/10/2025
+* Se decidió modificar la interfaz de la aplicación. 
+
+### 31/10/2025
+* El error "Método no permitido" (405) se debía a que el frontend enviaba la solicitud a la ruta "/", cuando el encargado de gestionar las peticiones era "/login".
+
+### 05/11/2025
+* Se empezó el segundo informe de avance.
+  
+### 10/11/2025
+* Ante la sugerencia del docente, empezamos a averiguar cosas adicionales que se puedan desarrollar en lo que queda de la cursada.
+
+### 11/11/2025
+* Ideas:
+  * Implementar la eliminación de un asset por parte del Productor.
+  * Alertas automáticas cuando el sensor DHT detecta condiciones críticas.
+  * Visualización del estado histórico del producto a partir de gráficos que permitan un análisis rápido del mismo.
+  * Exportación de datos en distintos formatos (CSV, PDF).
+  
+* Se realizó una nueva verificación de la aplicación, y se encontraron algunos errores:
+  * Al crear un asset con un ID ya cargado, la API mostraba respuesta exitosa cuando el backend informaba del error en la consola.
+  * La aplicación permite transferir un asset que no es propio.
+    * El frontend muestra una respuesta exitosa, mientras que la API informa el error en la consola. Sin embargo, este error se puede desestimar porque en realidad se debe eliminar el botón que permite este comportamiento.
+
+### 12/11/2025
+* Se notó que si se dejaba conectado durante un tiempo al lector RFID, ya no leía. Para verificar que el código no era el problema, se usó un ejemplo implementado en arduino y se comprobó que el problema es el sensor. Como solución, se decidió implementar un reinicio forzado (por software) cuando sea adecuado. 
+  
+* Se soluciona el error del asset repetido.
+  
+* Se soluciona el problema de la transferencia de assets no propios.
+
+* Se identificaron también algunas reglas de usuario sin cumplirse:
+  * El transportista no debería poder modificar datos que no sean los de ubicación y estado del producto.
+  
+
+
+
