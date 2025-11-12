@@ -155,13 +155,16 @@ con múltiples organizaciones en Hyperledger Fabric_.
 ### 31/10/2025
 * El error "Método no permitido" (405) se debía a que el frontend enviaba la solicitud a la ruta "/", cuando el encargado de gestionar las peticiones era "/login".
 
+***
+## Noviembre
+
 ### 05/11/2025
 * Se empezó el segundo informe de avance.
   
-### 10/11/2025
+### 06/11/2025
 * Ante la sugerencia del docente, empezamos a averiguar cosas adicionales que se puedan desarrollar en lo que queda de la cursada.
 
-### 11/11/2025
+### 07/11/2025
 * Ideas:
   * Implementar la eliminación de un asset por parte del Productor.
   * Alertas automáticas cuando el sensor DHT detecta condiciones críticas.
@@ -173,7 +176,7 @@ con múltiples organizaciones en Hyperledger Fabric_.
   * La aplicación permite transferir un asset que no es propio.
     * El frontend muestra una respuesta exitosa, mientras que la API informa el error en la consola. Sin embargo, este error se puede desestimar porque en realidad se debe eliminar el botón que permite este comportamiento.
 
-### 12/11/2025
+### 08/11/2025
 * Se notó que si se dejaba conectado durante un tiempo al lector RFID, ya no leía. Para verificar que el código no era el problema, se usó un ejemplo implementado en arduino y se comprobó que el problema es el sensor. Como solución, se decidió implementar un reinicio forzado (por software) cuando sea adecuado. 
   
 * Se soluciona el error del asset repetido.
@@ -182,7 +185,14 @@ con múltiples organizaciones en Hyperledger Fabric_.
 
 * Se identificaron también algunas reglas de usuario sin cumplirse:
   * El transportista no debería poder modificar datos que no sean los de ubicación y estado del producto.
-  
 
+### 09/11/2025
+* Se agrega en la sección Tablero la actividad histórica de la red.
+* Se agregan las restricciones al transportista
+* Entrega del segundo informe de avance
 
-
+### 10/11/2025
+* Se habilita la exportación de datos en formato .csv
+  * Datos históricos de un único asset
+  * Datos actuales de todos los assets del usuario
+  * Datos históricos de todos los assets
