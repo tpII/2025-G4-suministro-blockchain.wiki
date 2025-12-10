@@ -196,3 +196,20 @@ con múltiples organizaciones en Hyperledger Fabric_.
   * Datos históricos de un único asset
   * Datos actuales de todos los assets del usuario
   * Datos históricos de todos los assets
+
+### 19/11/2025
+* Se agregó una sección de configuración de las variedades de uva, de forma tal que el Productor pueda modificar/eliminar esta información según lo deseé.
+   
+### 20/11/2025
+* Se realiza una premuestra con el docente.
+  * Se sugirió que la temperatura y la humedad se muestren actualizados al momento de crear/actualizar un asset. 
+
+*** 
+## Diciembre
+
+### 02/12/2025
+* Se implementó la sugerencia de la predemo.
+  
+### 09/12/2025
+* Se realizan los últimos ajustes.
+* Se finaliza el Informe Final.
